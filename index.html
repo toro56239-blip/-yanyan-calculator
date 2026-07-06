@@ -5,39 +5,46 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>妍妍小教室 ｜ 房產計算機</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@200;300;700;900&family=Klee+One:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;800&family=Zhi+Mang+Xing&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
   :root{
-    --maroon-950:#3d0f1c;
-    --maroon-900:#5c1730;
-    --maroon-800:#7a1f3d;
-    --maroon-700:#9a2c4d;
-    --board-green:#2f5233;
-    --board-green-light:#3c6e47;
-    --chalk:#f4ead2;
-    --cream:#faf6ef;
-    --cream-deep:#f1e9dc;
+    --maroon-950:#d1477d;
+    --maroon-900:#f28bab;
+    --maroon-800:#f7b3c8;
+    --maroon-700:#ef7fa4;
+    --board-green:#ffeaf1;
+    --board-green-light:#f28bab;
+    --chalk:#fffafc;
+    --cream:#fff8fa;
+    --cream-deep:#ffeef4;
     --card:#ffffff;
-    --ink:#2b211c;
-    --ink-soft:#6b5d51;
-    --line:#e6dcc9;
-    --gold:#c9962f;
+    --ink:#6b4a56;
+    --ink-soft:#c79aac;
+    --line:#ffdce8;
+    --gold:#f6a8c4;
+    --mint:#f28bab;
+    --mint-deep:#e8608e;
+    --lavender:#ffdce8;
   }
   *{box-sizing:border-box;}
   body{
     margin:0;
-    background:var(--cream);
+    background:
+      radial-gradient(circle at 8% 10%, rgba(242,139,171,0.16) 0, transparent 40%),
+      radial-gradient(circle at 92% 16%, rgba(242,139,171,0.14) 0, transparent 38%),
+      radial-gradient(circle at 50% 95%, rgba(242,139,171,0.12) 0, transparent 42%),
+      var(--cream);
     color:var(--ink);
     font-family:'Noto Sans TC',sans-serif;
     -webkit-font-smoothing:antialiased;
   }
-  ::selection{background:var(--gold);color:#fff;}
+  ::selection{background:var(--maroon-900);color:#fff;}
 
   /* ---------- header ---------- */
   .topbar{
     background:var(--maroon-900);
-    color:var(--chalk);
+    color:#fff;
     padding:18px 24px;
     display:flex;
     align-items:center;
@@ -45,59 +52,70 @@
     position:sticky;
     top:0;
     z-index:40;
-    box-shadow:0 4px 18px rgba(61,15,28,0.18);
+    box-shadow:0 5px 0 rgba(255,143,174,0.28);
+    border-bottom:3px dashed rgba(255,255,255,0.45);
   }
   .brand-mark{
-    width:44px;height:44px;border-radius:10px;
-    background:linear-gradient(155deg,var(--gold),#a97418);
+    width:46px;height:46px;
+    border-radius:12px;
+    background:radial-gradient(circle at 30% 25%, #fff8e8, var(--gold) 75%);
     display:flex;align-items:center;justify-content:center;
-    font-size:22px;flex:none;
-    box-shadow:inset 0 0 0 2px rgba(255,255,255,0.25);
+    font-size:23px;flex:none;
+    box-shadow:0 3px 0 rgba(0,0,0,0.12), inset 0 0 0 2px rgba(255,255,255,0.5);
+    overflow:hidden;
+  }
+  .brand-mark img{
+    width:100%;height:100%;
+    object-fit:cover;
   }
   .brand-text h1{
     font-family:'Noto Serif TC',serif;
     font-weight:900;
-    font-size:19px;
+    font-size:20px;
     margin:0;
     letter-spacing:.02em;
+    text-shadow:0 2px 0 rgba(0,0,0,0.08);
   }
   .brand-text p{
-    margin:2px 0 0;
+    margin:3px 0 0;
     font-size:11.5px;
-    color:#e9c8ce;
-    letter-spacing:.06em;
+    color:#fff0f5;
+    letter-spacing:.04em;
   }
 
   /* ---------- nav ---------- */
   .tabbar{
     display:flex;
-    gap:4px;
+    gap:7px;
     overflow-x:auto;
-    padding:10px 16px;
+    padding:12px 16px;
     background:var(--maroon-800);
     scrollbar-width:none;
   }
   .tabbar::-webkit-scrollbar{display:none;}
   .tab-btn{
     flex:none;
-    background:transparent;
-    border:none;
-    color:#f1d3d9;
+    background:rgba(255,255,255,0.35);
+    border:2px solid rgba(255,255,255,0.5);
+    color:#7a3c50;
     padding:9px 15px;
-    border-radius:8px;
+    border-radius:16px;
     font-family:'Noto Sans TC',sans-serif;
-    font-weight:500;
-    font-size:14px;
+    font-weight:700;
+    font-size:13.5px;
     cursor:pointer;
     white-space:nowrap;
     display:flex;align-items:center;gap:6px;
-    transition:background .15s, color .15s;
+    transition:transform .15s, background .15s;
   }
-  .tab-btn:hover{background:rgba(255,255,255,0.08);}
+  .tab-btn:hover{transform:translateY(-1px);}
   .tab-btn.active{
     background:var(--chalk);
     color:var(--maroon-900);
     font-weight:700;
+    border-color:#fff;
+    box-shadow:0 3px 0 rgba(122,60,80,0.35);
+    transform:translateY(-1px);
   }
 
   /* ---------- layout ---------- */
@@ -122,9 +140,10 @@
   .panel-head h2{
     font-family:'Noto Serif TC',serif;
     font-size:24px;
-    font-weight:700;
+    font-weight:900;
     margin:0 0 4px;
     display:inline;
+    color:#7a3c50;
   }
   .panel-head .desc{
     margin:8px 0 0 14px;
@@ -134,10 +153,11 @@
 
   .card{
     background:var(--card);
-    border:1px solid var(--line);
-    border-radius:16px;
+    border:2px solid var(--line);
+    border-radius:22px;
     padding:22px;
     margin-bottom:18px;
+    box-shadow:0 3px 0 var(--line);
   }
 
   .field-grid{
@@ -151,6 +171,7 @@
     display:block;
     font-size:13.5px;
     font-weight:700;
+    font-family:'Noto Serif TC',serif;
     margin-bottom:6px;
     color:var(--ink);
   }
@@ -163,10 +184,11 @@
   input[type=number], input[type=text], select{
     width:100%;
     padding:11px 13px;
-    border-radius:9px;
-    border:1.5px solid var(--line);
+    border-radius:13px;
+    border:2px solid var(--line);
     background:var(--cream);
-    font-family:'IBM Plex Mono',monospace;
+    font-family:'Noto Serif TC','Noto Sans TC',serif;
+    font-weight:300;
     font-size:15px;
     color:var(--ink);
     transition:border-color .15s, background .15s;
@@ -176,13 +198,13 @@
     border-color:var(--maroon-700);
     background:#fff;
   }
-  input::placeholder{color:#b7a892;font-family:'Noto Sans TC',sans-serif;}
+  input::placeholder{color:#c9b3a2;font-family:'Noto Sans TC',sans-serif;}
 
   .seg{
     display:flex;
-    border-radius:9px;
+    border-radius:13px;
     overflow:hidden;
-    border:1.5px solid var(--line);
+    border:2px solid var(--line);
   }
   .seg button{
     flex:1;
@@ -190,15 +212,16 @@
     background:var(--cream);
     padding:10px 8px;
     font-size:13.5px;
-    font-weight:600;
+    font-weight:700;
     color:var(--ink-soft);
     cursor:pointer;
-    border-right:1px solid var(--line);
+    border-right:2px solid var(--line);
     transition:background .15s,color .15s;
+    font-family:'Noto Sans TC',sans-serif;
   }
   .seg button:last-child{border-right:none;}
   .seg button.active{
-    background:var(--maroon-800);
+    background:var(--maroon-900);
     color:#fff;
   }
 
@@ -207,11 +230,11 @@
     align-items:center;
     justify-content:space-between;
     background:var(--cream-deep);
-    border:1px dashed var(--gold);
-    border-radius:10px;
+    border:2px dashed var(--gold);
+    border-radius:16px;
     padding:12px 14px;
   }
-  .toggle-row .t-title{font-weight:700;font-size:13.5px;}
+  .toggle-row .t-title{font-weight:700;font-family:'Noto Serif TC',serif;font-size:13.5px;}
   .toggle-row .t-sub{font-size:12px;color:var(--ink-soft);margin-top:2px;}
   .switch{
     position:relative;width:42px;height:24px;flex:none;
@@ -226,7 +249,7 @@
     background:#fff;border-radius:50%;transition:transform .15s;
     box-shadow:0 1px 3px rgba(0,0,0,.25);
   }
-  .switch input:checked + .slider{background:var(--board-green-light);}
+  .switch input:checked + .slider{background:var(--mint-deep);}
   .switch input:checked + .slider::before{transform:translateX(18px);}
 
   .hint{
@@ -234,30 +257,43 @@
     color:var(--ink-soft);
     background:var(--cream-deep);
     padding:9px 12px;
-    border-radius:8px;
+    border-radius:12px;
     margin-top:4px;
   }
 
-  /* ---------- blackboard result ---------- */
+  /* ---------- 貼紙便條結果卡 ---------- */
   .board{
-    background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px),
-      radial-gradient(circle at 20% 20%, #375a3d, var(--board-green) 70%);
-    border:8px solid #6b4a2e;
-    border-radius:10px;
-    padding:22px 22px 18px;
-    box-shadow:inset 0 0 30px rgba(0,0,0,0.25), 0 8px 20px rgba(47,82,51,0.25);
-    color:var(--chalk);
-    margin-bottom:16px;
+    position:relative;
+    background:linear-gradient(180deg,#ffffff,var(--board-green) 140%);
+    border:2px solid #f6b8cf;
+    border-radius:18px 18px 20px 20px;
+    padding:26px 22px 18px;
+    box-shadow:0 4px 0 #f2a4c0, 0 10px 18px rgba(242,164,192,0.2);
+    color:#8a4a63;
+    margin-bottom:20px;
+  }
+  .board::before{
+    content:"";
+    position:absolute;
+    top:-16px;left:50%;
+    width:28px;height:28px;
+    margin-left:-14px;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><g fill='%23ff9dc0'><ellipse cx='12' cy='7' rx='3.2' ry='4.2'/><ellipse cx='12' cy='7' rx='3.2' ry='4.2' transform='rotate(72 12 12)'/><ellipse cx='12' cy='7' rx='3.2' ry='4.2' transform='rotate(144 12 12)'/><ellipse cx='12' cy='7' rx='3.2' ry='4.2' transform='rotate(216 12 12)'/><ellipse cx='12' cy='7' rx='3.2' ry='4.2' transform='rotate(288 12 12)'/><circle cx='12' cy='12' r='2.2' fill='%23fff2f7'/></g></svg>");
+    background-size:contain;
+    background-repeat:no-repeat;
+    filter:url(#sketchy-filter);
   }
   .board .label{
-    font-size:12.5px;
-    letter-spacing:.08em;
+    font-family:'Noto Serif TC',serif;
+    font-weight:700;
+    font-size:13px;
+    letter-spacing:.04em;
     opacity:.85;
     margin-bottom:6px;
   }
   .board .value{
-    font-family:'IBM Plex Mono',monospace;
+    font-family:'Noto Serif TC',serif;
+    font-weight:300;
     font-size:34px;
     font-weight:600;
     letter-spacing:.01em;
@@ -266,54 +302,57 @@
   .board.compact{padding:16px 20px;}
   .board.compact .value{font-size:26px;}
   .board.emphasis{
-    background:
-      repeating-linear-gradient(0deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 3px),
-      radial-gradient(circle at 20% 20%, #8a2743, var(--maroon-800) 70%);
-    border-color:#4a1220;
+    background:linear-gradient(180deg,#ffd6e6,var(--maroon-800) 130%);
+    border-color:#ef7fa4;
+    box-shadow:0 4px 0 #ef7fa4, 0 10px 18px rgba(239,127,164,0.25);
+    color:#7a2545;
   }
 
   .breakdown{
     background:var(--card);
-    border:1px solid var(--line);
-    border-radius:14px;
+    border:2px dashed var(--line);
+    border-radius:18px;
     padding:6px 18px;
   }
   .breakdown .row{
     display:flex;justify-content:space-between;align-items:center;
     padding:11px 0;
-    border-bottom:1px solid var(--line);
+    border-bottom:1.5px dotted var(--line);
     font-size:13.5px;
   }
   .breakdown .row:last-child{border-bottom:none;}
   .breakdown .row .k{color:var(--ink-soft);}
-  .breakdown .row .v{font-family:'IBM Plex Mono',monospace;font-weight:600;}
+  .breakdown .row .v{font-family:'Noto Serif TC',serif;font-weight:300;font-size:14px;}
   .breakdown .row.total .k, .breakdown .row.total .v{
-    color:var(--maroon-800);font-weight:700;font-size:14.5px;
+    color:#e0628a;font-weight:700;font-size:14.5px;
+    font-family:'Noto Serif TC',serif;
   }
 
   .print-btn{
     width:100%;
-    background:var(--maroon-900);
+    background:var(--mint-deep);
     color:#fff;
     border:none;
-    border-radius:11px;
+    border-radius:16px;
     padding:14px;
     font-size:15px;
     font-weight:700;
+    font-family:'Noto Sans TC',sans-serif;
     cursor:pointer;
     display:flex;align-items:center;justify-content:center;gap:8px;
     margin:6px 0 20px;
-    transition:background .15s;
+    box-shadow:0 3px 0 #3fa87e;
+    transition:transform .15s;
   }
-  .print-btn:hover{background:var(--maroon-800);}
+  .print-btn:hover{transform:translateY(1px);box-shadow:0 2px 0 #3fa87e;}
 
   .reverse-box{
     background:var(--cream-deep);
-    border:1px solid var(--gold);
-    border-radius:14px;
+    border:2px dashed var(--gold);
+    border-radius:18px;
     padding:18px;
   }
-  .reverse-box h3{margin:0 0 3px;font-size:14.5px;}
+  .reverse-box h3{margin:0 0 3px;font-size:14.5px;font-family:'Noto Serif TC',serif;font-weight:700;}
   .reverse-box .sub{font-size:12px;color:var(--ink-soft);margin-bottom:10px;}
 
   .date-row{display:flex;gap:8px;}
@@ -326,20 +365,22 @@
   }
   .contact-inner{
     background:var(--maroon-900);
-    border-radius:18px;
+    border-radius:24px;
     padding:24px;
     display:flex;
     align-items:center;
     gap:20px;
-    color:var(--chalk);
+    color:#fff;
     flex-wrap:wrap;
+    border:3px dashed rgba(255,255,255,0.5);
   }
   .contact-qr{
     background:#fff;
     padding:8px;
-    border-radius:12px;
+    border-radius:16px;
     flex:none;
     line-height:0;
+    box-shadow:0 3px 0 rgba(0,0,0,0.1);
   }
   .contact-qr img, .contact-qr canvas{
     width:104px;height:104px;display:block;
@@ -348,24 +389,24 @@
   .contact-info .name{
     font-family:'Noto Serif TC',serif;
     font-size:19px;
-    font-weight:700;
+    font-weight:900;
     margin:0 0 3px;
   }
   .contact-info .role{
     font-size:12px;
-    color:#e9c8ce;
+    color:#fff0f5;
     margin:0 0 12px;
   }
   .contact-info .phone{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:16px;
-    font-weight:600;
+    font-family:'Noto Serif TC',serif;
+    font-weight:300;
+    font-size:17px;
     display:flex;align-items:center;gap:7px;
     margin-bottom:4px;
   }
   .contact-info .scan-tip{
     font-size:11.5px;
-    color:#e9c8ce;
+    color:#fff0f5;
     margin-top:8px;
   }
 
@@ -390,26 +431,49 @@
     flex:1;
     text-align:center;
     padding:12px 10px;
-    border-radius:11px;
+    border-radius:18px;
     font-size:14px;
     font-weight:700;
+    font-family:'Noto Sans TC',sans-serif;
     text-decoration:none;
     display:flex;align-items:center;justify-content:center;gap:6px;
-    box-shadow:0 6px 16px rgba(0,0,0,0.12);
+    box-shadow:0 4px 0 rgba(0,0,0,0.14);
+    border:2px solid rgba(255,255,255,0.6);
   }
-  .cta-line{background:var(--board-green);color:#fff;}
+  .cta-line{background:var(--mint-deep);color:#fff;}
   .cta-call{background:var(--maroon-900);color:#fff;}
 
   @media(max-width:480px){
     .brand-text h1{font-size:16.5px;}
     .board .value{font-size:27px;}
   }
+
+  /* ---------- 手繪風小插圖 ---------- */
+  .hicon{
+    width:18px;height:18px;
+    flex:none;
+    vertical-align:-4px;
+    filter:url(#sketchy-filter);
+  }
+  .print-btn .hicon, .cta-bar .hicon{width:19px;height:19px;}
+  .reverse-box h3 .hicon{width:17px;height:17px;}
+  .board .hicon-flower{
+    width:26px;height:26px;
+    color:#ff9dc0;
+    filter:url(#sketchy-filter);
+  }
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute;overflow:hidden;">
+  <filter id="sketchy-filter" x="-30%" y="-30%" width="160%" height="160%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="4" result="noise"/>
+    <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.6" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
 
 <div class="topbar">
-  <div class="brand-mark">✏️</div>
+  <div class="brand-mark"><img src="data:image/jpeg;base64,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" alt="妍妍"></div>
   <div class="brand-text">
     <h1>妍妍小教室</h1>
     <p>房產計算機・方爍妍 帶你算懂每一筆數字</p>
@@ -417,13 +481,13 @@
 </div>
 
 <div class="tabbar" id="tabbar">
-  <button class="tab-btn active" data-tab="t1">📐 房地合一</button>
-  <button class="tab-btn" data-tab="t2">🎒 購屋能力</button>
-  <button class="tab-btn" data-tab="t3">🏫 房貸試算</button>
-  <button class="tab-btn" data-tab="t4">📒 買賣雜費</button>
-  <button class="tab-btn" data-tab="t5">📏 坪數換算</button>
-  <button class="tab-btn" data-tab="t6">🚗 車位拆算</button>
-  <button class="tab-btn" data-tab="t7">🍎 賣方實拿速算</button>
+  <button class="tab-btn active" data-tab="t1"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L4 4 L20 20 Z"/><circle cx="9" cy="15" r="1.2" fill="currentColor" stroke="none"/><path d="M15 17 L17 15"/></svg> 房地合一</button>
+  <button class="tab-btn" data-tab="t2"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9c0-2.8 1.8-4.5 4-4.5s4 1.7 4 4.5"/><rect x="5" y="9" width="14" height="12" rx="4"/><rect x="9" y="14" width="6" height="4" rx="1"/></svg> 購屋能力</button>
+  <button class="tab-btn" data-tab="t3"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 L4 11 L12 5 L20 11 L20 20 Z"/><line x1="12" y1="5" x2="12" y2="2"/><path d="M12 2 L16 3.2 L12 4.3Z" fill="currentColor" stroke="none"/><line x1="10" y1="20" x2="10" y2="14"/><line x1="14" y1="20" x2="14" y2="14"/><line x1="10" y1="14" x2="14" y2="14"/></svg> 房貸試算</button>
+  <button class="tab-btn" data-tab="t4"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3 H16 L18 5 V21 H6 Z"/><path d="M16 3 V5 H18"/><line x1="8.5" y1="9" x2="15" y2="9"/><line x1="8.5" y1="13" x2="15" y2="13"/><line x1="8.5" y1="17" x2="12" y2="17"/></svg> 買賣雜費</button>
+  <button class="tab-btn" data-tab="t5"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="9" width="18" height="6" rx="1.5" transform="rotate(-10 12 12)"/><line x1="6.3" y1="8.5" x2="6.3" y2="12" transform="rotate(-10 12 12)"/><line x1="10.6" y1="8.5" x2="10.6" y2="12" transform="rotate(-10 12 12)"/><line x1="14.9" y1="8.5" x2="14.9" y2="12" transform="rotate(-10 12 12)"/><line x1="18" y1="8.5" x2="18" y2="12" transform="rotate(-10 12 12)"/></svg> 坪數換算</button>
+  <button class="tab-btn" data-tab="t6"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15.5 L5 11 Q6 9 9 9 H15 Q18 9 19 11 L20 15.5"/><rect x="3" y="15" width="18" height="4" rx="1.6"/><circle cx="7.5" cy="19.3" r="1.5" fill="currentColor" stroke="none"/><circle cx="16.5" cy="19.3" r="1.5" fill="currentColor" stroke="none"/></svg> 車位拆算</button>
+  <button class="tab-btn" data-tab="t7"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8.5c-2.7-3.2-8-1.2-7 3.8 1 5 4.6 8.2 7 8.2s6-3.2 7-8.2c1-5-4.3-7-7-3.8Z"/><path d="M12 8.5c0-2 0-3.8 0-5"/><path d="M12 3.5c1-1.2 3.4-1 3.2 1S13 6 12 4.3Z" fill="currentColor" stroke="none"/></svg> 賣方實拿速算</button>
 </div>
 
 <main>
@@ -823,10 +887,10 @@
       <div class="row total"><span class="k">合計扣除</span><span class="v" id="p7_totaldeduct">— 萬</span></div>
     </div>
 
-    <button class="print-btn" onclick="window.print()">🖨️ 列印 / 存 PDF 給客戶</button>
+    <button class="print-btn" onclick="window.print()"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="12" height="7" rx="1.5"/><path d="M7.5 9 V4.2 H16.5 V9"/><rect x="8" y="16" width="8" height="5" rx="1"/><line x1="9.5" y1="19" x2="14.5" y2="19"/></svg> 列印 / 存 PDF 給客戶</button>
 
     <div class="reverse-box">
-      <h3>🔄 反推賣拿：屋主說「我要拿 ___ 萬」</h3>
+      <h3><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 8 a8 8 0 0 1 14-4"/><path d="M18 2 v5.5 h-5.5"/><path d="M19.5 16 a8 8 0 0 1-14 4"/><path d="M6 22 v-5.5 h5.5"/></svg> 反推賣拿：屋主說「我要拿 ___ 萬」</h3>
       <div class="sub">輸入屋主想賣拿的金額，系統反推總價與單價應該掛多少（其他欄位需先填好）</div>
       <input type="number" id="p7_reverse" placeholder="例如：屋主想拿 600 萬">
     </div>
@@ -840,7 +904,7 @@
     <div class="contact-info">
       <p class="name">方爍妍</p>
       <p class="role">妍妍小教室｜房產顧問</p>
-      <div class="phone">📞 <a href="tel:0955151825" style="color:inherit;text-decoration:none;">0955-151-825</a></div>
+      <div class="phone"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5c1.8 0 2.8 0.6 3.6 2L7.2 8.6c0.9 2 2.4 3.5 4.4 4.4l2.1-1.4c1.4 0.8 2 1.8 2 3.6-0.3 1.8-1.8 2.8-3.6 2.8-5.5 0-10-4.5-10-10 0-1.8 1-3.3 2.9-3.5Z"/></svg> <a href="tel:0955151825" style="color:inherit;text-decoration:none;">0955-151-825</a></div>
       <p class="scan-tip">掃 QR code 或點下方按鈕加 LINE 好友</p>
     </div>
   </div>
@@ -851,8 +915,8 @@
 </footer>
 
 <div class="cta-bar">
-  <a class="cta-line" href="https://line.me/ti/p/3_CgMkYpHj" target="_blank" rel="noopener">💬 LINE 詢問妍妍</a>
-  <a class="cta-call" href="tel:0955151825">📞 直接打電話</a>
+  <a class="cta-line" href="https://line.me/ti/p/3_CgMkYpHj" target="_blank" rel="noopener"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 H20 V16 H9 L5 20 V16 H4 Z"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="13" x2="13" y2="13"/></svg> LINE 詢問妍妍</a>
+  <a class="cta-call" href="tel:0955151825"><svg class="hicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4.5c1.8 0 2.8 0.6 3.6 2L7.2 8.6c0.9 2 2.4 3.5 4.4 4.4l2.1-1.4c1.4 0.8 2 1.8 2 3.6-0.3 1.8-1.8 2.8-3.6 2.8-5.5 0-10-4.5-10-10 0-1.8 1-3.3 2.9-3.5Z"/></svg> 直接打電話</a>
 </div>
 
 <script>
